@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد جامعة 6 أكتوبر | O6U</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --c1: #FF6B35;
+      --c2: #FFD166;
+      --c3: #06D6A0;
+      --c4: #118AB2;
+      --c5: #EF476F;
+      --c6: #9B5DE5;
+      --c7: #00BBF9;
+      --bg: #0a0e1a;
+      --card: #12192e;
+      --card2: #1a2240;
+      --border: #1e2d50;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --gold: #FFD166;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a2a5e 50%, #0d1b3e 100%);
+      border-bottom: 2px solid var(--c4);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(17,138,178,0.15) 0%, transparent 70%);
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1;
+    }
+    .logo-badge {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--c4), var(--c6));
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: white;
+      box-shadow: 0 0 20px rgba(17,138,178,0.5);
+    }
+    .header-title h1 {
+      font-size: 22px; font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--c7));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .header-meta {
+      display: flex; gap: 20px; z-index: 1;
+    }
+    .meta-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .meta-pill span { color: var(--gold); font-weight: 700; }
+
+    /* ─── MAIN ─── */
+    .container { padding: 30px 40px; max-width: 1400px; margin: 0 auto; }
+
+    /* ─── KPI CARDS ─── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .kpi-card:nth-child(1)::before { background: var(--c4); }
+    .kpi-card:nth-child(2)::before { background: var(--c3); }
+    .kpi-card:nth-child(3)::before { background: var(--c2); }
+    .kpi-card:nth-child(4)::before { background: var(--c5); }
+    .kpi-card:nth-child(5)::before { background: var(--c6); }
+    .kpi-card:nth-child(1) { animation-delay: 0.1s; }
+    .kpi-card:nth-child(2) { animation-delay: 0.2s; }
+    .kpi-card:nth-child(3) { animation-delay: 0.3s; }
+    .kpi-card:nth-child(4) { animation-delay: 0.4s; }
+    .kpi-card:nth-child(5) { animation-delay: 0.5s; }
+    .kpi-icon { font-size: 28px; margin-bottom: 8px; }
+    .kpi-value { font-size: 28px; font-weight: 900; }
+    .kpi-card:nth-child(1) .kpi-value { color: var(--c4); }
+    .kpi-card:nth-child(2) .kpi-value { color: var(--c3); }
+    .kpi-card:nth-child(3) .kpi-value { color: var(--c2); }
+    .kpi-card:nth-child(4) .kpi-value { color: var(--c5); }
+    .kpi-card:nth-child(5) .kpi-value { color: var(--c6); }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-size: 14px; font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── CHARTS GRID ─── */
+    .charts-row {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .row-2 { grid-template-columns: 1fr 1fr; }
+    .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .row-1-2 { grid-template-columns: 1fr 2fr; }
+    .row-2-1 { grid-template-columns: 2fr 1fr; }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .chart-card.delay-1 { animation-delay: 0.2s; }
+    .chart-card.delay-2 { animation-delay: 0.35s; }
+    .chart-card.delay-3 { animation-delay: 0.5s; }
+    .chart-card.delay-4 { animation-delay: 0.6s; }
+    .chart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .chart-title {
+      font-size: 14px; font-weight: 700; color: #fff;
+    }
+    .chart-badge {
+      font-size: 11px; padding: 3px 10px;
+      border-radius: 20px; font-weight: 600;
+    }
+    .badge-blue { background: rgba(17,138,178,0.2); color: var(--c7); }
+    .badge-green { background: rgba(6,214,160,0.2); color: var(--c3); }
+    .badge-orange { background: rgba(255,107,53,0.2); color: var(--c1); }
+    .badge-purple { background: rgba(155,93,229,0.2); color: var(--c6); }
+    .chart-canvas-wrap { position: relative; height: 220px; }
+    .chart-canvas-wrap.tall { height: 280px; }
+    .chart-canvas-wrap.short { height: 180px; }
+
+    /* ─── RANKING BAND ─── */
+    .ranking-band {
+      background: linear-gradient(135deg, #1a2240, #1e2d50);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 32px;
+      margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-around;
+      gap: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s ease forwards;
+    }
+    .rank-item { text-align: center; }
+    .rank-num {
+      font-size: 42px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--c1));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .rank-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .rank-divider { width: 1px; height: 60px; background: var(--border); }
+
+    /* ─── TUITION TABLE ─── */
+    .tuition-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tuition-table th {
+      background: rgba(17,138,178,0.15);
+      color: var(--c7);
+      padding: 10px 14px;
+      font-size: 12px; font-weight: 700;
+      text-align: right;
+    }
+    .tuition-table td {
+      padding: 9px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .tuition-table tr:last-child td { border-bottom: none; }
+    .tuition-table tr:hover td { background: rgba(255,255,255,0.03); }
+    .tuition-high { color: var(--c5); font-weight: 700; }
+    .tuition-mid { color: var(--c2); font-weight: 700; }
+    .tuition-low { color: var(--c3); font-weight: 700; }
+
+    /* ─── TIMELINE ─── */
+    .timeline {
+      position: relative;
+      padding: 10px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; top: 0; bottom: 0;
+      right: 12px; width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      display: flex; align-items: flex-start;
+      gap: 20px;
+      padding: 10px 36px 10px 0;
+      position: relative;
+    }
+    .tl-dot {
+      position: absolute; right: 4px; top: 14px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+    .tl-year { font-size: 12px; color: var(--gold); font-weight: 700; min-width: 36px; }
+    .tl-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .tl-text strong { color: var(--text); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .row-2, .row-3, .row-1-2, .row-2-1 { grid-template-columns: 1fr; }
+      .container { padding: 20px 16px; }
+      .header { flex-direction: column; gap: 12px; text-align: center; }
+      .header-meta { flex-wrap: wrap; justify-content: center; }
+      .ranking-band { flex-direction: column; gap: 16px; }
+      .rank-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-badge">O6U</div>
+    <div class="header-title">
+      <h1>جامعة 6 أكتوبر — لوحة المعلومات الأكاديمية</h1>
+      <p>أول جامعة خاصة في جمهورية مصر العربية · مدينة 6 أكتوبر، الجيزة</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-pill">📅 تأسست: <span>1996</span></div>
+    <div class="meta-pill">🏛️ الكليات: <span>14</span></div>
+    <div class="meta-pill">🌍 عضو: <span>اتحاد الجامعات العربية والأفريقية</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ═══ KPI CARDS ═══ -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon">🏫</div>
+      <div class="kpi-value">14</div>
+      <div class="kpi-label">كلية معتمدة</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🏥</div>
+      <div class="kpi-value">360</div>
+      <div class="kpi-label">سريرًا بالمستشفى الجامعي</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📐</div>
+      <div class="kpi-value">+170K</div>
+      <div class="kpi-label">م² مساحة الحرم الجامعي</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🌐</div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-label">شراكة جامعات بريطانية</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🏆</div>
+      <div class="kpi-value">#1</div>
+      <div class="kpi-label">التصنيف بين الخاصة (Times 2024)</div>
+    </div>
+  </div>
+
+  <!-- ═══ RANKING BAND ═══ -->
+  <div class="ranking-band">
+    <div class="rank-item">
+      <div class="rank-num">#1</div>
+      <div class="rank-label">بين الجامعات الخاصة والأهلية في مصر<br><small>تصنيف تايمز للاستدامة 2024</small></div>
+    </div>
+    <div class="rank-divider"></div>
+    <div class="rank-item">
+      <div class="rank-num">#3</div>
+      <div class="rank-label">على مستوى جميع الجامعات المصرية<br><small>Times Higher Education 2024</small></div>
+    </div>
+    <div class="rank-divider"></div>
+    <div class="rank-item">
+      <div class="rank-num">1996</div>
+      <div class="rank-label">القرار الجمهوري رقم 243<br><small>أول جامعة خاصة في مصر</small></div>
+    </div>
+    <div class="rank-divider"></div>
+    <div class="rank-item">
+      <div class="rank-num">2</div>
+      <div class="rank-label">شهادتان لكل خريج<br><small>مصرية + بريطانية معتمدتان دولياً</small></div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 1: Colleges donut + Tuitions bar ═══ -->
+  <div class="section-title">📊 توزيع الكليات والمصروفات</div>
+  <div class="charts-row row-1-2">
+    <div class="chart-card delay-1">
+      <div class="chart-header">
+        <div class="chart-title">توزيع الكليات حسب القطاع</div>
+        <div class="chart-badge badge-blue">Donut</div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="sectorChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card delay-2">
+      <div class="chart-header">
+        <div class="chart-title">المصروفات السنوية حسب الكلية (بالجنيه المصري)</div>
+        <div class="chart-badge badge-orange">Bar</div>
+      </div>
+      <div class="chart-canvas-wrap tall">
+        <canvas id="tuitionBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 2: British accreditation + facilities ═══ -->
+  <div class="section-title">🌐 الاعتمادات والمرافق</div>
+  <div class="charts-row row-3">
+    <div class="chart-card delay-1">
+      <div class="chart-header">
+        <div class="chart-title">الكليات المعتمدة بريطانياً</div>
+        <div class="chart-badge badge-purple">Doughnut</div>
+      </div>
+      <div class="chart-canvas-wrap short">
+        <canvas id="britishChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card delay-2">
+      <div class="chart-header">
+        <div class="chart-title">المرافق والخدمات الجامعية</div>
+        <div class="chart-badge badge-green">Polar</div>
+      </div>
+      <div class="chart-canvas-wrap short">
+        <canvas id="facilitiesChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card delay-3">
+      <div class="chart-header">
+        <div class="chart-title">الشهادات المتاحة</div>
+        <div class="chart-badge badge-orange">Bar</div>
+      </div>
+      <div class="chart-canvas-wrap short">
+        <canvas id="degreesChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 3: Tuition table + Timeline ═══ -->
+  <div class="section-title">💰 تفاصيل التكاليف والتاريخ</div>
+  <div class="charts-row row-2-1">
+    <div class="chart-card delay-1" style="overflow: auto;">
+      <div class="chart-header">
+        <div class="chart-title">جدول المصروفات الدراسية التفصيلي</div>
+        <div class="chart-badge badge-blue">جنيه مصري — 2025</div>
+      </div>
+      <table class="tuition-table">
+        <thead>
+          <tr>
+            <th>الكلية</th>
+            <th>المصروفات السنوية</th>
+            <th>الفئة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>كلية الطب البشري</td><td class="tuition-high">160,000 ج.م</td><td>💊 طبية</td></tr>
+          <tr><td>كلية طب الأسنان</td><td class="tuition-high">135,000 ج.م</td><td>💊 طبية</td></tr>
+          <tr><td>كلية الصيدلة</td><td class="tuition-high">120,000 ج.م</td><td>💊 طبية</td></tr>
+          <tr><td>كلية العلاج الطبيعي</td><td class="tuition-mid">100,000 ج.م</td><td>💊 طبية</td></tr>
+          <tr><td>كلية تكنولوجيا العلوم الصحية</td><td class="tuition-mid">90,000 ج.م</td><td>💊 طبية</td></tr>
+          <tr><td>كلية الهندسة</td><td class="tuition-mid">85,000 ج.م</td><td>⚙️ هندسية</td></tr>
+          <tr><td>كلية نظم المعلومات والحاسب</td><td class="tuition-mid">75,000 ج.م</td><td>💻 تقنية</td></tr>
+          <tr><td>كلية إدارة الأعمال والاقتصاد</td><td class="tuition-low">70,000 ج.م</td><td>📊 أدبية</td></tr>
+          <tr><td>كلية الفنون التطبيقية والتصميم</td><td class="tuition-low">65,000 ج.م</td><td>🎨 فنية</td></tr>
+          <tr><td>كلية الألسن والترجمة</td><td class="tuition-low">60,000 ج.م</td><td>📚 أدبية</td></tr>
+          <tr><td>كلية الإعلام والاتصالات</td><td class="tuition-low">60,000 ج.م</td><td>📺 إعلامية</td></tr>
+          <tr><td>كلية التربية النوعية</td><td class="tuition-low">55,000 ج.م</td><td>📚 أدبية</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card delay-2">
+      <div class="chart-header">
+        <div class="chart-title">المحطات التاريخية</div>
+        <div class="chart-badge badge-purple">Timeline</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background: var(--c4);"></div>
+          <div>
+            <div class="tl-year">1996</div>
+            <div class="tl-text"><strong>التأسيس</strong> — القرار الجمهوري رقم 243 — أول جامعة خاصة في مصر</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background: var(--c3);"></div>
+          <div>
+            <div class="tl-year">2002</div>
+            <div class="tl-text"><strong>أول شراكة بريطانية</strong> — اعتماد البرامج مع جامعة بيدفوردشير</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background: var(--c2);"></div>
+          <div>
+            <div class="tl-year">2008</div>
+            <div class="tl-text"><strong>توسع أكاديمي</strong> — إضافة كليات جديدة وشراكة جامعة غرينتش</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background: var(--c6);"></div>
+          <div>
+            <div class="tl-year">2015</div>
+            <div class="tl-text"><strong>مركز ضمان الجودة</strong> — وحدات في جميع الكليات</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background: var(--c5);"></div>
+          <div>
+            <div class="tl-year">2024</div>
+            <div class="tl-text"><strong>تصنيف تايمز للاستدامة</strong> — المركز الأول بين الخاصة، والثالث على مستوى مصر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ROW 4: Radar + Line ═══ -->
+  <div class="section-title">📈 مؤشرات الأداء والإمكانيات</div>
+  <div class="charts-row row-2">
+    <div class="chart-card delay-1">
+      <div class="chart-header">
+        <div class="chart-title">تقييم مؤشرات الجامعة (من 10)</div>
+        <div class="chart-badge badge-green">Radar</div>
+      </div>
+      <div class="chart-canvas-wrap tall">
+        <canvas id="radarChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card delay-2">
+      <div class="chart-header">
+        <div class="chart-title">تطور المصروفات الدراسية (2019 – 2025)</div>
+        <div class="chart-badge badge-orange">Line</div>
+      </div>
+      <div class="chart-canvas-wrap tall">
+        <canvas id="tuitionTrend"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  📌 جامعة 6 أكتوبر — o6u.edu.eg | ميدان الحصري، مدينة 6 أكتوبر، الجيزة | البيانات محدّثة 2025 | الداشبورد: محمد باشا × Claude AI
+</footer>
+
+<script>
+const COLORS = ['#FF6B35','#FFD166','#06D6A0','#118AB2','#EF476F','#9B5DE5','#00BBF9','#F72585','#4CC9F0','#7209B7','#3A0CA3','#4361EE'];
+const gridColor = 'rgba(255,255,255,0.06)';
+const tickColor = '#8892b0';
+
+Chart.defaults.font.family = "'Cairo', sans-serif";
+Chart.defaults.color = tickColor;
+
+// ─── 1. Sector Donut ───
+new Chart(document.getElementById('sectorChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['طبية وصحية','هندسية وتقنية','إدارة وأعمال','أدبية ولغات','فنون وإعلام'],
+    datasets: [{
+      data: [5, 2, 2, 3, 2],
+      backgroundColor: ['#EF476F','#118AB2','#FFD166','#06D6A0','#9B5DE5'],
+      borderWidth: 2, borderColor: '#12192e',
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: tickColor, padding: 12, font: { size: 11 } } },
+      tooltip: { rtl: true }
+    }
+  }
+});
+
+// ─── 2. Tuition Bar ───
+new Chart(document.getElementById('tuitionBarChart'), {
+  type: 'bar',
+  data: {
+    labels: ['الطب البشري','طب الأسنان','الصيدلة','العلاج الطبيعي','الصحة التطبيقية','الهندسة','الحاسب','إدارة الأعمال','الفنون','الألسن','الإعلام','التربية'],
+    datasets: [{
+      label: 'المصروفات (ج.م)',
+      data: [160000, 135000, 120000, 100000, 90000, 85000, 75000, 70000, 65000, 60000, 60000, 55000],
+      backgroundColor: [
+        'rgba(239,71,111,0.8)','rgba(239,71,111,0.7)','rgba(239,71,111,0.6)',
+        'rgba(255,209,102,0.8)','rgba(255,209,102,0.7)',
+        'rgba(17,138,178,0.8)','rgba(17,138,178,0.7)',
+        'rgba(6,214,160,0.8)','rgba(6,214,160,0.7)','rgba(6,214,160,0.6)','rgba(6,214,160,0.5)','rgba(6,214,160,0.4)'
+      ],
+      borderRadius: 6, borderWidth: 0
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        rtl: true,
+        callbacks: { label: ctx => ' ' + ctx.raw.toLocaleString('ar-EG') + ' ج.م' }
+      }
+    },
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { callback: v => (v/1000)+'k', color: tickColor }, border: { color: 'transparent' } },
+      y: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } }, border: { color: 'transparent' } }
+    }
+  }
+});
+
+// ─── 3. British accreditation ───
+new Chart(document.getElementById('britishChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['معتمدة بريطانياً (Greenwich)','معتمدة بريطانياً (Bedfordshire)','معتمدة محلياً فقط'],
+    datasets: [{
+      data: [5, 4, 5],
+      backgroundColor: ['#118AB2','#9B5DE5','#2d3561'],
+      borderWidth: 2, borderColor: '#12192e'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: tickColor, padding: 8, font: { size: 10 } } },
+      tooltip: { rtl: true }
+    }
+  }
+});
+
+// ─── 4. Facilities Polar ───
+new Chart(document.getElementById('facilitiesChart'), {
+  type: 'polarArea',
+  data: {
+    labels: ['مستشفى جامعي','مكتبة حديثة','فندق طلابي (ذكور)','فندق طلابي (إناث)','مرافق رياضية','معامل متطورة','استوديوهات إعلام','مراكز بحثية'],
+    datasets: [{
+      data: [9, 8, 7, 7, 8, 9, 8, 7],
+      backgroundColor: COLORS.slice(0,8).map(c => c + '99'),
+      borderColor: COLORS.slice(0,8),
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { color: tickColor, padding: 6, font: { size: 10 }, boxWidth: 10 } },
+      tooltip: { rtl: true }
+    },
+    scales: {
+      r: { grid: { color: gridColor }, ticks: { display: false }, pointLabels: { display: false } }
+    }
+  }
+});
+
+// ─── 5. Degrees Bar ───
+new Chart(document.getElementById('degreesChart'), {
+  type: 'bar',
+  data: {
+    labels: ['بكالوريوس مصري','بكالوريوس بريطاني','ماجستير','دكتوراه','دبلوم'],
+    datasets: [{
+      label: 'عدد البرامج',
+      data: [14, 9, 8, 6, 4],
+      backgroundColor: ['#06D6A0','#118AB2','#FFD166','#EF476F','#9B5DE5'],
+      borderRadius: 6, borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { rtl: true } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } }, border: { color: 'transparent' } },
+      y: { grid: { color: gridColor }, ticks: { color: tickColor }, border: { color: 'transparent' } }
+    }
+  }
+});
+
+// ─── 6. Radar ───
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['الاعتماد الدولي','البنية التحتية','التنوع الأكاديمي','المرافق الطبية','الشراكات البحثية','البيئة الرياضية','جودة المناهج','الاستدامة'],
+    datasets: [{
+      label: 'جامعة 6 أكتوبر',
+      data: [9, 8.5, 8, 9, 7.5, 8, 8.5, 9],
+      backgroundColor: 'rgba(17,138,178,0.2)',
+      borderColor: '#118AB2',
+      pointBackgroundColor: '#00BBF9',
+      pointBorderColor: '#fff',
+      pointRadius: 5,
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#fff', font: { size: 12 } } }, tooltip: { rtl: true } },
+    scales: {
+      r: {
+        angleLines: { color: gridColor },
+        grid: { color: gridColor },
+        pointLabels: { color: tickColor, font: { size: 11 } },
+        ticks: { display: false },
+        min: 0, max: 10, stepSize: 2
+      }
+    }
+  }
+});
+
+// ─── 7. Tuition Trend Line ───
+new Chart(document.getElementById('tuitionTrend'), {
+  type: 'line',
+  data: {
+    labels: ['2019','2020','2021','2022','2023','2024','2025'],
+    datasets: [
+      {
+        label: 'الطب البشري',
+        data: [80000, 88000, 95000, 108000, 125000, 145000, 160000],
+        borderColor: '#EF476F', backgroundColor: 'rgba(239,71,111,0.1)',
+        fill: true, tension: 0.4, pointRadius: 4
+      },
+      {
+        label: 'الهندسة',
+        data: [42000, 46000, 50000, 58000, 67000, 76000, 85000],
+        borderColor: '#118AB2', backgroundColor: 'rgba(17,138,178,0.1)',
+        fill: true, tension: 0.4, pointRadius: 4
+      },
+      {
+        label: 'إدارة الأعمال',
+        data: [35000, 38000, 42000, 48000, 55000, 63000, 70000],
+        borderColor: '#06D6A0', backgroundColor: 'rgba(6,214,160,0.1)',
+        fill: true, tension: 0.4, pointRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: tickColor, font: { size: 11 } } },
+      tooltip: {
+        rtl: true, mode: 'index', intersect: false,
+        callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.raw.toLocaleString('ar-EG') + ' ج.م' }
+      }
+    },
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { color: tickColor }, border: { color: 'transparent' } },
+      y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => (v/1000)+'k' }, border: { color: 'transparent' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
